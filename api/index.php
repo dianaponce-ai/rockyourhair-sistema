@@ -834,6 +834,18 @@ case 'config_guardar': {
   responder(['ok' => true, 'valores' => configPublica()]);
 }
 /* IDs de medición para el turnero (públicos por naturaleza: van en el código de la página) */
+/* cada persona del equipo cambia su propia foto (se ve en el sitio de reservas) */
+case 'mi_foto': {
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') fallar(405, 'Método no permitido');
+  $u = exigir(); if ($u['id'] === 'admin') fallar(400, 'La foto de cada persona se cambia desde Personal.');
+  $foto = (string)(entrada()->foto ?? '');
+  if (!preg_match('#^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$#', $foto)) fallar(422, 'Esa imagen no se pudo leer. Prueba con otra foto.');
+  if (strlen($foto) > 600000) fallar(413, 'La foto es muy pesada. Prueba con otra.');
+  $p = registro('personal', $u['id']); if (!$p) fallar(404, 'No encontramos tu ficha.');
+  $ts = ahora(); $p->foto = $foto; grabar('personal', $u['id'], $p, $ts);
+  $lid = 'l' . bin2hex(random_bytes(6)); grabar('log', $lid, (object)['id' => $lid, 'fecha' => date('Y-m-d'), 'hora' => date('H:i'), 'ts' => $ts, 'quien' => $u['nombre'], 'accion' => 'Cambió su foto de perfil', 'detalle' => $u['nombre']], $ts);
+  responder(['ok' => true, 'ts' => $ts]);
+}
 case 'medicion': { $o = []; foreach (['gtm', 'ga4', 'ads_id', 'ads_label', 'pixel'] as $k) $o[$k] = (string)cfgv($k, ''); $o['wa'] = soloDigitos(cfgv('wa_numero', '')); responder($o); }
 /* ----- notificaciones en el teléfono ----- */
 case 'push_clave': { exigir(); try { $k = vapid()['pub']; } catch (Throwable $e) { error_log('push_clave: ' . $e->getMessage()); fallar(500, 'El servidor no pudo preparar los avisos: ' . $e->getMessage()); } responder(['clave' => $k]); }

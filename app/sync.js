@@ -41,6 +41,7 @@
   }
   const esAdminSrv = () => usuario && usuario.rol === "admin";
   function marcar(c, r){ (snap[c] || (snap[c] = new Map())).set(r.id, J(r)); }
+  window.cmgMarcar = marcar;
 
   /* ---------- diferencias locales ---------- */
   function diferencias(cols){

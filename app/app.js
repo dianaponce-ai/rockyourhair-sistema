@@ -391,9 +391,9 @@ function msgRecordatorio(t){ return `Hola ${t.cliente.split(" ")[0]}! Te recorda
 
 /* ============ usuarios y permisos ============ */
 const PERMISOS = {
-  admin:["resumen","turnos","clientes","caja","libro","servicios","galeria","stock","proveedores","personal","gastos","porpagar","rentabilidad","micuenta","historial","turnero","crm_bandeja","crm_bot","crm_auto","crm_wa","config"],
+  admin:["resumen","turnos","clientes","caja","libro","servicios","galeria","stock","proveedores","personal","gastos","porpagar","rentabilidad","micuenta","historial","turnero","crm_bandeja","crm_bot","crm_auto","crm_wa","usuarios","config"],
   recepcion:["turnos","crm_bandeja","caja","servicios","galeria","stock","micuenta","turnero"],
-  profesional:["turnos","servicios","stock","micuenta","turnero"],
+  profesional:["turnos","micuenta"],
 };
 function rolDe(uid_){ if(uid_==="admin") return "admin"; const p=pro(uid_); if(!p) return "profesional"; const a=accesoDe(p); return a==="ambos"?"recepcion":a; }
 /* atiende clientas (profesional) y además hace recepción */
@@ -464,19 +464,19 @@ function stockEquipo(){
 
 /* ============ navegación ============ */
 const VISTAS = [
-  ["resumen","Resumen"],["turnos","Agenda"],["turnero","Turnero online"],["crm_bandeja","Bandeja de mensajes"],["crm_bot","Asistente IA"],["crm_auto","Automatizaciones"],["crm_wa","Canales"],["clientes","Clientes"],["caja","Caja"],["libro","Libro diario"],["servicios","Servicios"],["galeria","Trabajos"],["stock","Productos"],["proveedores","Proveedores"],["personal","Personal"],["gastos","Gastos"],["porpagar","Por pagar"],["rentabilidad","Ganancias"],["nifty","Control Nifty"],["historial","Historial"],["micuenta","Mi cuenta"],["config","Configuración"]
+  ["resumen","Resumen"],["turnos","Agenda"],["turnero","Turnero online"],["crm_bandeja","Bandeja de mensajes"],["crm_bot","Asistente IA"],["crm_auto","Automatizaciones"],["crm_wa","Canales"],["clientes","Clientes"],["caja","Caja"],["libro","Libro diario"],["servicios","Servicios"],["galeria","Trabajos"],["stock","Productos"],["proveedores","Proveedores"],["personal","Personal"],["gastos","Gastos"],["porpagar","Por pagar"],["rentabilidad","Ganancias"],["nifty","Control Nifty"],["historial","Historial"],["micuenta","Mi cuenta"],["usuarios","Usuarios"],["config","Configuración"]
 ];
 /* orden del menú a gusto de cada persona (se guarda en este dispositivo) */
 const _mk = () => "ryh_menu_"+(S.user||"x");
 function menuGuardado(){ try{ const v=JSON.parse(localStorage.getItem(_mk())||"null"); return Array.isArray(v)?v:null; }catch(e){ return null; } }
-const MENU_GRUPOS = [["",["resumen"]],["Turnos",["turnos","turnero","servicios","galeria"]],["CRM",["crm_bandeja","crm_bot","crm_auto","crm_wa","clientes"]],["Administración",["caja","libro","stock","proveedores","personal","gastos","porpagar","rentabilidad","nifty","historial","micuenta"]],["Configuración",["config"]]];
+const MENU_GRUPOS = [["",["resumen"]],["Turnos",["turnos","turnero","servicios","galeria"]],["CRM",["crm_bandeja","crm_bot","crm_auto","crm_wa","clientes"]],["Administración",["caja","libro","stock","proveedores","personal","gastos","porpagar","rentabilidad","nifty","historial","micuenta"]],["Configuración",["usuarios","config"]]];
 const grupoDe = id => (MENU_GRUPOS.find(g=>g[1].includes(id))||["Otros"])[0];
 function menuOrden(){
   const ok=VISTAS.map(v=>v[0]).filter(id=>id!=="sep"&&puede(id)), g=menuGuardado();
   if(!g) return ok;
   return [...g.filter(id=>ok.includes(id)), ...ok.filter(id=>!g.includes(id))];
 }
-const nombreVista = id => id==="micuenta"&&esAdmin() ? "Cuentas del equipo" : ((VISTAS.find(v=>v[0]===id)||[])[1]||id);
+const nombreVista = id => id==="micuenta" ? (esAdmin() ? "Cuentas del equipo" : "Mi perfil") : ((VISTAS.find(v=>v[0]===id)||[])[1]||id);
 function renderNav(){
   const venc = cuentasPendientes().filter(c=>c.vence<HOY).length;
   const l=menuOrden(), gs=[...MENU_GRUPOS.map(g=>g[0]),"Otros"];
@@ -493,7 +493,7 @@ function guardarMenu(l){ try{ localStorage.setItem(_mk(), JSON.stringify(l)); }c
 function moverMenu(id,d){ const l=menuOrden(), i=l.indexOf(id), j=i+d; if(j<0||j>=l.length) return; [l[i],l[j]]=[l[j],l[i]]; guardarMenu(l); }
 function moverMenuA(destino){ if(!_mDrag||_mDrag===destino) return; const l=menuOrden().filter(x=>x!==_mDrag); l.splice(l.indexOf(destino),0,_mDrag); _mDrag=null; guardarMenu(l); }
 /* barra de pestañas abajo (celular) */
-const TAB_IC={config:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',crm_bandeja:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',crm_bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',crm_auto:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',crm_wa:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',turnero:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',resumen:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',turnos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',caja:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',servicios:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',stock:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',deposito:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',galeria:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',proveedores:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',gastos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',porpagar:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',rentabilidad:'<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M21 16V5"/>',libro:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',historial:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>'};
+const TAB_IC={usuarios:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8.5l1.5 1.5 3-3"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',crm_bandeja:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',crm_bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',crm_auto:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',crm_wa:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',turnero:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',resumen:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',turnos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',caja:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',servicios:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',stock:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',deposito:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',galeria:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',proveedores:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',gastos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',porpagar:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',rentabilidad:'<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M21 16V5"/>',libro:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',historial:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>'};
 function tabsRol(){
   const ok=menuOrden();
   const pref=menuGuardado()?ok:esAdmin()?["resumen","turnos","caja","clientes"]:["turnos","caja","servicios","stock","deposito","galeria"];
@@ -536,7 +536,7 @@ function go(v){
   if(_hInit&&v!==S.view&&v!=="turnero"){ _vPrev.push(S.view); if(_vPrev.length>20) _vPrev.shift();
     try{ if(_hModal){ history.replaceState({k:"v",v},""); _hModal=false; } else history.pushState({k:"v",v},""); }catch(e){} }
   S.view=v; render(); window.scrollTo(0,0); }
-function render(){ histInit(); guardarDatos(); S._tv=(S._tv||0)+1; if(!puede(S.view)) S.view=PERMISOS[rolActual()][0]; document.body.classList.toggle("pub", S.view==="turnero"); renderWho(); renderNav(); ({resumen,turnos,clientes,caja,libro,proveedores,galeria:galeriaAdmin,deposito,historial,servicios,stock,personal,gastos,porpagar,rentabilidad,turnero,micuenta,nifty,crm_bandeja,crm_bot,crm_auto,crm_wa,config})[S.view](); carolFront(); }
+function render(){ histInit(); guardarDatos(); S._tv=(S._tv||0)+1; if(soloMio()) S.filtroPro=S.user; document.body.classList.toggle("solo-mio", soloMio()); if(!puede(S.view)) S.view=PERMISOS[rolActual()][0]; document.body.classList.toggle("pub", S.view==="turnero"); renderWho(); renderNav(); ({resumen,turnos,clientes,caja,libro,proveedores,galeria:galeriaAdmin,deposito,historial,servicios,stock,personal,gastos,porpagar,rentabilidad,turnero,micuenta,nifty,crm_bandeja,crm_bot,crm_auto,crm_wa,config,usuarios})[S.view](); carolFront(); }
 
 /* ============ CRM (maqueta): bandeja de WhatsApp, asistente IA, automatizaciones y conexión ============ */
 const CAROL_AV = "/app/media/carolina-avatar.jpg";
@@ -1057,6 +1057,97 @@ function configBorrar(k){
   window.apiCMG("config_guardar",{valores:{[k]:""}, borrar:[k]}).then(r=>{ CFG_UI.datos=r.valores||CFG_UI.datos; toast("Clave quitada"); render(); }).catch(x=>toast(x.message));
 }
 
+/* ============ usuarios: quién entra al sistema y qué ve cada rol ============ */
+const ROL_USR = {
+  admin:{t:"Administrador", d:"Ve y cambia todo: agenda, caja, números, sueldos, gastos, ganancias, CRM y configuración."},
+  recepcion:{t:"Caja", d:"Agenda las citas, cobra y maneja la caja y los productos. No ve sueldos, gastos ni ganancias."},
+  ambos:{t:"Estilista y caja", d:"Atiende a sus clientas y además cobra y maneja la caja. No ve sueldos, gastos ni ganancias."},
+  profesional:{t:"Estilista", d:"Ve solo su perfil, sus citas y sus comisiones. Puede subir su foto, que aparece en el sitio de reservas."},
+};
+/* la estilista ve solo lo suyo (no aplica a quien además hace caja) */
+const soloMio = () => S.user!=="admin" && rolActual()==="profesional";
+function usuarios(){
+  if(!esAdmin()){ $("#main").innerHTML=`<div class="panel"><h2>Solo administración</h2></div>`; return; }
+  const activos=S.personal.filter(p=>!p.baja), acc=p=>accesoDe(p);
+  const grupos=[
+    ["admin","Administradores", activos.filter(p=>acc(p)==="admin")],
+    ["recepcion","Caja", activos.filter(p=>acc(p)==="recepcion"||acc(p)==="ambos")],
+    ["profesional","Estilistas", activos.filter(p=>acc(p)==="profesional")],
+  ];
+  const sinPin=activos.filter(p=>!p.tienePin&&!p.pin).length, demo=!window.apiCMG;
+  const fila=p=>{ const a=acc(p), pin=p.tienePin||p.pin;
+    return `<div class="us-row"><div class="us-av">${avHTML(p,"avatar")}</div>
+      <div class="grow"><b>${esc(p.nombre)}</b><small>${esc(p.rol||"")}${p.email?" · "+esc(p.email):""}</small></div>
+      <span class="us-badge us-${a}">${ROL_USR[a].t}</span>
+      <span class="us-pin ${pin||demo?"ok":"no"}">${demo?"Demo":pin?"Con PIN":"Sin PIN"}</span>
+      <button class="btn sm ghost" onclick="formPersona('${p.id}')">Editar</button></div>`; };
+  $("#main").innerHTML=`
+  <div class="head"><div><h1>Usuarios</h1><div class="sub">Quién entra al sistema y qué puede ver cada quien. Cada persona entra con su nombre y su PIN.</div></div>
+    <button class="btn dark sm" onclick="formPersona()">Agregar usuario</button></div>
+  ${!demo&&sinPin?`<div class="crm-rib"><span>Ojo</span>${sinPin===1?"Hay 1 persona sin PIN: todavía no puede entrar.":`Hay ${sinPin} personas sin PIN: todavía no pueden entrar.`} Toca <b>Editar</b> y asígnale uno.</div>`:""}
+  <div class="us-roles">${["admin","recepcion","profesional"].map(k=>`<div class="panel us-rol"><span class="us-badge us-${k}">${ROL_USR[k].t}</span><p>${ROL_USR[k].d}</p></div>`).join("")}</div>
+  ${grupos.map(([k,t,l])=>`<div class="panel us-g"><h2>${t} <small class="muted">${l.length+(k==="admin"?1:0)}</small></h2>
+    ${k==="admin"?`<div class="us-row"><div class="us-av"><span class="avatar us-main">${LOGO_ISO_HTML}</span></div><div class="grow"><b>Administración</b><small>Cuenta principal del salón · su PIN se configura en el servidor</small></div><span class="us-badge us-admin">Administrador</span><span class="us-pin ok">Principal</span><span class="us-sp"></span></div>`:""}
+    ${l.length?l.map(fila).join(""):k!=="admin"?`<p class="muted" style="margin:6px 0 0">Todavía no hay nadie con este rol.</p>`:""}</div>`).join("")}
+  <p class="note">Para cambiar el rol de alguien, toca <b>Editar</b> y elige <b>Qué ve en el sistema</b>. Si alguien deja el salón, elimínalo desde su ficha y ya no podrá entrar.</p>`;
+}
+const LOGO_ISO_HTML = `<i class="rl-iso" style="height:22px"></i>`;
+
+/* ---------- Mi perfil: foto, citas y comisiones por fechas ---------- */
+const mcRango = () => { const ini=HOY.slice(0,8)+"01", fin=ymd(new Date(+HOY.slice(0,4), +HOY.slice(5,7), 0)); return [S.mcDesde||ini, S.mcHasta||fin]; };
+function mcAtajo(k){
+  const d=new Date(HOY+"T12:00:00");
+  if(k==="hoy"){ S.mcDesde=S.mcHasta=HOY; }
+  else if(k==="semana"){ const l=lunes(HOY); S.mcDesde=l; S.mcHasta=addDias(l,6); }
+  else if(k==="mes"){ S.mcDesde=null; S.mcHasta=null; }
+  else if(k==="pasado"){ const a=new Date(d.getFullYear(), d.getMonth()-1, 1), b=new Date(d.getFullYear(), d.getMonth(), 0); S.mcDesde=ymd(a); S.mcHasta=ymd(b); }
+  render();
+}
+function misCitasHTML(quien){
+  const [desde,hasta]=mcRango(), enR=f=>f&&f>=desde&&f<=hasta;
+  const calc=()=>{ const ts=S.turnos.filter(t=>enR(t.fecha)&&tieneA(t,quien)).sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora));
+    return ts.map(t=>{ const mios=expandir(its(t).map(i=>({...i,t}))).filter(i=>i.proId===quien);
+      const base=mios.reduce((a,i)=>a+valorCom(i)*i.factor,0), com=t.estado==="realizado"?mios.reduce((a,i)=>a+valorCom(i)*i.factor*comDe(i.proId,i.servId),0):0;
+      return {t, servs:[...new Set(mios.map(i=>(serv(i.servId)||{}).nombre||""))].join(", "), base:t.estado==="realizado"?base:0, com}; }); };
+  const l=(esAdmin()?calc():conMisDatos(calc))||[];
+  const hechas=l.filter(x=>x.t.estado==="realizado"), prox=l.filter(x=>x.t.fecha>=HOY&&!["cancelado","ausente","realizado"].includes(x.t.estado));
+  const fact=hechas.reduce((a,x)=>a+x.base,0), com=hechas.reduce((a,x)=>a+x.com,0);
+  const EST={pendiente:"Por confirmar",confirmado:"Confirmada",realizado:"Atendida",cancelado:"Cancelada",ausente:"No vino"};
+  return `<div class="panel mc-citas"><div class="mc-ch"><h2>Mis citas y comisiones</h2>
+      <div class="mc-f"><div class="seg">${[["hoy","Hoy"],["semana","Esta semana"],["mes","Este mes"],["pasado","Mes pasado"]].map(([k,t])=>`<button onclick="mcAtajo('${k}')">${t}</button>`).join("")}</div>
+      <label>Del <input type="date" value="${desde}" onchange="S.mcDesde=this.value||null;render()"></label><label>al <input type="date" value="${hasta}" onchange="S.mcHasta=this.value||null;render()"></label></div></div>
+    <div class="kpis mc-k"><div class="kpi"><div class="l">Citas</div><div class="v">${l.filter(x=>x.t.estado!=="cancelado").length}</div><div class="d">${prox.length} por venir</div></div>
+      <div class="kpi"><div class="l">Atendidas</div><div class="v">${hechas.length}</div></div>
+      <div class="kpi"><div class="l">Servicios cobrados</div><div class="v">${fmt(Math.round(fact))}</div></div>
+      <div class="kpi"><div class="l">Comisión generada</div><div class="v pos">${fmt(Math.round(com))}</div></div></div>
+    ${l.length?`<div class="tw"><table class="cm-t"><thead><tr><th>Día</th><th>Hora</th><th>Clienta</th><th>Servicio</th><th>Estado</th><th class="n">Comisión</th></tr></thead><tbody>
+      ${l.map(x=>`<tr><td>${fCorta(x.t.fecha)}</td><td>${esc(x.t.hora||"")}</td><td>${esc(x.t.cliente||"")}</td><td>${esc(x.servs)}</td><td><span class="mc-e mc-${x.t.estado}">${EST[x.t.estado]||esc(x.t.estado||"")}</span></td><td class="n">${x.com?`<b>${fmt(Math.round(x.com))}</b>`:"–"}</td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="muted" style="margin:6px 0 0">No hay citas en esas fechas.</p>`}
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">La comisión se calcula sobre lo cobrado de cada servicio atendido. Si tienes sueldo fijo, abajo ves cuánto te toca cobrar en el mes.</p></div>`;
+}
+function perfilHTML(yo){
+  return `<div class="panel mc-perfil">${avHTML(yo,"avatar","width:88px;height:88px;font-size:30px")}
+    <div class="grow"><h2 style="margin:0">${esc(yo.nombre)}</h2><p class="muted" style="margin:2px 0 10px">${[...new Set([yo.rol||"Estilista", ROL_USR[accesoDe(yo)].t])].map(esc).join(" · ")}</p>
+      <label class="btn sm" style="cursor:pointer">${yo.foto?"Cambiar mi foto":"Subir mi foto"}<input type="file" accept="image/*" hidden onchange="miFoto(this)"></label>
+      <p class="muted" style="font-size:12.5px;margin:6px 0 0">Tu foto aparece en el sitio de reservas, para que las clientas sepan quién las atiende.</p></div></div>`;
+}
+/* achica la foto (máx. 480 px) antes de guardarla */
+function achicarFoto(file, max){ return new Promise((ok,mal)=>{ const r=new FileReader(); r.onerror=mal; r.onload=()=>{ const im=new Image(); im.onerror=mal; im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",.85)); }; im.src=r.result; }; r.readAsDataURL(file); }); }
+async function miFoto(input){
+  const f=input.files&&input.files[0], p=pro(S.user); if(!f||!p) return;
+  try{ const src=await achicarFoto(f,480);
+    if(window.apiCMG) await window.apiCMG("mi_foto",{foto:src});
+    p.foto=src; if(window.cmgMarcar) window.cmgMarcar("personal",p);
+    toast("¡Listo! Tu foto ya se ve en el sitio de reservas"); render();
+  }catch(e){ toast(e.message||"No se pudo subir la foto. Intenta con otra imagen."); }
+}
+micuenta = (orig => function(){
+  orig(); const adm=esAdmin(), quien=adm?(S.mcPro||(S.personal.find(p=>!p.baja&&(p.servs.length||baseDe(p)>0))||{}).id):S.user, yo=quien&&pro(quien), head=$("#main .head");
+  if(!yo||!head||!$("#main .kpis")) return;
+  if(!adm){ const h=head.querySelector("h1"); if(h) h.textContent="Mi perfil"; head.insertAdjacentHTML("afterend", perfilHTML(yo)); }
+  ($("#main .mc-perfil")||head).insertAdjacentHTML("afterend", misCitasHTML(quien));
+})(micuenta);
+
 /* ============ resumen ============ */
 function resumen(){
   const c = calcMes();
@@ -1074,7 +1165,7 @@ function resumen(){
 
   $("#main").innerHTML = `
   <div class="head"><div><h1>${cap(fechaLarga(HOY))}</h1><div class="sub">Lo que pasa hoy en el salón.</div></div>
-    <div class="row">${puedeCobrar()?`<button class="btn" onclick="venderProducto()">Vender producto</button>`:""}<button class="btn dark" onclick="nuevoTurno()">Nuevo turno</button></div></div>
+    <div class="row">${puedeCobrar()?`<button class="btn" onclick="venderProducto()">Vender producto</button>`:""}<button class="btn dark" onclick="nuevoTurno()">Nueva cita</button></div></div>
 
   <div class="kpis">
     <button class="kpi clk" onclick="detalleCobrado(HOY,HOY,'Cobrado hoy')"><div class="l">Cobrado hoy</div><div class="v">${fmt(cajaHoy)}</div><div class="d">${hoy.filter(t=>t.estado==="realizado").length} servicios${S.ventas.filter(v=>v.fecha===HOY).length?" y "+S.ventas.filter(v=>v.fecha===HOY).length+" productos":""}</div></button>
@@ -1172,19 +1263,19 @@ function turnosMovil(){
   const items=lista.map(t=>{ let pre=""; if(!ahoraPuesto && mins(t.hora)>=NOW_MIN){ pre=`<div class="ahora"><span>Ahora, ${hm(NOW_MIN)}</span></div>`; ahoraPuesto=true; } return pre+cardTurnoHTML(t); }).join("");
   const mover=n=>`S.semana=addDias(S.semana,${7*n});S.diaAgenda=addDias(S.diaAgenda,${7*n});render()`;
   $("#main").innerHTML = `
-  <div class="mt-head"><h1>Turnos</h1><button class="mt-mas" onclick="menuTurnos()" aria-label="Más opciones">•••</button></div>
+  <div class="mt-head"><h1>Agenda</h1><button class="mt-mas" onclick="menuTurnos()" aria-label="Más opciones">•••</button></div>
   <div class="mt-sem">
     <div class="mt-mes"><button onclick="${mover(-1)}" aria-label="Semana anterior">‹</button><b>${mes} ${d5.getFullYear()}</b>${dias.includes(HOY)?"":`<button class="mt-hoy" onclick="S.semana=lunes(HOY);S.diaAgenda=HOY;render()">Hoy</button>`}<button onclick="${mover(1)}" aria-label="Semana siguiente">›</button></div>
     <div class="mt-dias">${dias.map(f=>{ const d=parse(f), n=delDia(f).filter(t=>t.estado!=="cancelado").length;
       return `<button class="mt-d ${f===sel?"on":""} ${f===HOY?"hoy":""}" onclick="S.diaAgenda='${f}';render()"><span>${DIAS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b><i>${n||""}</i></button>`; }).join("")}</div>
   </div>
   <div class="mt-filtros">
-    <select aria-label="Profesional" onchange="S.filtroPro=this.value;render()"><option value="todas">Todo el equipo</option>${pros.map(p=>`<option value="${p.id}" ${fp===p.id?"selected":""}>${p.id===S.user?"Mis turnos":esc(p.nombre)}</option>`).join("")}</select>
+    <select aria-label="Profesional" onchange="S.filtroPro=this.value;render()"><option value="todas">Todo el equipo</option>${pros.map(p=>`<option value="${p.id}" ${fp===p.id?"selected":""}>${p.id===S.user?"Mis citas":esc(p.nombre)}</option>`).join("")}</select>
     <select aria-label="Estado" onchange="S.filtroEstado=this.value;render()">${EST.map(([k,l])=>`<option value="${k}" ${fe===k?"selected":""}>${l}</option>`).join("")}</select>
     ${areasUsadas().length>1?`<select aria-label="Área" onchange="S.filtroArea=this.value;render()"><option value="">Todas las áreas</option>${areasUsadas().map(a=>`<option ${area===a?"selected":""}>${a}</option>`).join("")}</select>`:""}
   </div>
   <div class="mt-dia-t"><b>${cap(fechaLarga(sel))}</b><span>${activos.length?activos.length+(activos.length===1?" turno":" turnos"):"Sin turnos"}</span></div>
-  <div class="wday-b mt-lista">${extrasDiaHTML(sel,fp)}${items||'<p class="mt-vacio">No hay turnos este día.<br>Toca <b>+ Nuevo turno</b> para agendar.</p>'}${!ahoraPuesto?`<div class="ahora"><span>Ahora, ${hm(NOW_MIN)}</span></div>`:""}</div>`;
+  <div class="wday-b mt-lista">${extrasDiaHTML(sel,fp)}${items||'<p class="mt-vacio">No hay turnos este día.<br>Toca <b>+ Nueva cita</b> para agendar.</p>'}${!ahoraPuesto?`<div class="ahora"><span>Ahora, ${hm(NOW_MIN)}</span></div>`:""}</div>`;
 }
 function turnos(){
   const lun = S.semana;
@@ -1205,7 +1296,7 @@ function turnos(){
   const estaSemana = lun===lunes(HOY);
 
   $("#main").innerHTML = `
-  <div class="head"><div><h1>Turnos</h1><div class="sub">Semana del ${rango} · ${visibles.filter(t=>t.estado!=="cancelado").length} turnos${pendientes?", "+pendientes+" sin confirmar":""}</div></div>
+  <div class="head"><div><h1>Agenda</h1><div class="sub">Semana del ${rango} · ${visibles.filter(t=>t.estado!=="cancelado").length} turnos${pendientes?", "+pendientes+" sin confirmar":""}</div></div>
     <div class="row">
       ${S.vistaAgenda==="mes"?"":`<button class="btn sm" onclick="moverSemana(-1)">Semana anterior</button>
       ${estaSemana?"":'<button class="btn sm" onclick="S.semana=lunes(HOY);render()">Esta semana</button>'}
@@ -1216,7 +1307,7 @@ function turnos(){
       <button class="btn sm" onclick="buscarCodigo()">Buscar por código</button>
       <button class="btn sm" onclick="bloquearHorario()">Bloquear horario</button>
       ${esAdmin()?`<button class="btn sm" onclick="borrarTurnosPrueba()">Borrar turnos de prueba</button>`:""}
-      ${puedeCobrar()?`<button class="btn sm" onclick="venderProducto()">Vender producto</button>`:""}<button class="btn dark sm" onclick="nuevoTurno()">Nuevo turno</button>
+      ${puedeCobrar()?`<button class="btn sm" onclick="venderProducto()">Vender producto</button>`:""}<button class="btn dark sm" onclick="nuevoTurno()">Nueva cita</button>
     </div></div>
   <div class="pb-buscar tq-buscar"><input id="tq" type="search" placeholder="Busca una clienta por nombre" value="${esc(S.tq||"")}" oninput="S.tq=this.value;buscarTurnosCli()" aria-label="Buscar clienta"></div>
   <div id="tq-res"></div>
@@ -1227,7 +1318,7 @@ function turnos(){
   <div class="fchips est">${EST.map(([k,l])=>{ const n=porPro.filter(t=>cumple(t,k)).length; return (k==="todos"||n)?`<button class="${fe===k?"on":""}" onclick="S.filtroEstado='${k}';render()">${l}<small>${n}</small></button>`:""; }).join("")}</div>
   <div class="fchips">
     <button class="${fp==="todas"?"on":""}" onclick="S.filtroPro='todas';render()">Todo el equipo</button>
-    ${pros.map(p=>`<button class="${fp===p.id?"on":""}" onclick="S.filtroPro='${p.id}';render()"><span class="pdot" style="background:${p.color}"></span>${p.id===S.user?"Mis turnos":p.nombre}<small>${deSemana.filter(t=>tieneA(t,p.id)&&t.estado!=="cancelado").length}</small></button>`).join("")}
+    ${pros.map(p=>`<button class="${fp===p.id?"on":""}" onclick="S.filtroPro='${p.id}';render()"><span class="pdot" style="background:${p.color}"></span>${p.id===S.user?"Mis citas":p.nombre}<small>${deSemana.filter(t=>tieneA(t,p.id)&&t.estado!=="cancelado").length}</small></button>`).join("")}
   </div>
   <div class="wlist">
     ${dias.map(f=>{
@@ -1506,7 +1597,7 @@ const esPasado = (f, ini) => f<HOY || (f===HOY && ini<=NOW_MIN);
 function nuevoTurno(clienteId){
   const f = S.semana>HOY ? S.semana : HOY;
   S.ntCli=null; S.ntNueva=false; S.ntHora=null; S.ntExcl=null; S.ntKeep=null; S._stNT=statsClientes(); S.ntPasado=cargaPasado(); S.ntSobre=false;
-  openModal(`<h3>Nuevo turno</h3>
+  openModal(`<h3>Nueva cita</h3>
   <div class="f"><label for="nt-c">Clienta</label><div id="nt-cli"></div></div>
   <div class="f"><label>Servicios</label><div id="nt-items"></div><button type="button" class="sug-new" onclick="agregarNtItem()">+ Agregar otro servicio</button><div class="note" id="nt-res"></div></div>
   <div class="f"><label for="nt-f">Día</label><input type="date" id="nt-f" value="${f}" ${cargaPasado()?`max="${addDias(HOY,400)}"`:`min="${HOY}"`} onchange="S.ntHora=null;renderSlots()">${cargaPasado()?`<small class="muted" style="display:block;margin-top:4px">También puedes cargar un turno que ya pasó (de hoy más temprano o de otro día) para que quede en el historial.</small>`:""}</div>
@@ -2249,7 +2340,7 @@ function personal(){
   <p class="note">El total se paga desde Por pagar a fin de mes. La comisión se calcula sobre lo que cada persona cobró en el período.</p>`;
 }
 const ROLES=[["Estilista","Peluquería"],["Colorista","Peluquería"],["Barbera","Peluquería"],["Manicurista","Uñas"],["Depiladora","Depilación"],["Cosmetóloga","Estética"],["Recepcionista",null],["Dueña",null]];
-const ACCESOS=[["profesional","Profesional","Ve su agenda, las clientas (sin teléfono ni mail), los servicios y el stock."],["recepcion","Recepción","Además maneja la caja y cobra. No ve sueldos, gastos ni ganancias."],["ambos","Profesional y recepción","Atiende clientas y además hace recepción: entra a su agenda (y puede ver la de todo el equipo), maneja la caja y cobra. No ve sueldos, gastos ni ganancias."],["admin","Administración","Ve todo: números, sueldos, gastos, ganancias y los datos de contacto de las clientas."]];
+const ACCESOS=[["profesional","Estilista","Ve solo su perfil, sus citas y sus comisiones. Puede subir su foto, que aparece en el sitio de reservas."],["recepcion","Caja","Agenda las citas, cobra y maneja la caja y los productos. No ve sueldos, gastos ni ganancias."],["ambos","Estilista y caja","Atiende a sus clientas y además cobra y maneja la caja. No ve sueldos, gastos ni ganancias."],["admin","Administrador","Ve y cambia todo: números, sueldos, gastos, ganancias, CRM, configuración y los datos de contacto de las clientas."]];
 const ROL_DE_AREA={"Peluquería":"Estilista","Uñas":"Manicurista","Depilación":"Depiladora","Estética":"Cosmetóloga"};
 const areaRol = r => { const x=ROLES.find(y=>y[0]===r); return x ? x[1] : (AREAS.includes(r)?r:null); };
 function rolesDe(p){
@@ -2488,7 +2579,7 @@ function cambiarCupoNifty(){
 function guardarCupoNifty(){ const m=+$("#nf-m").value, d=$("#nf-d").value||HOY.slice(0,7); if(!(m>=0)) return toast("Carga el monto");
   const h=canjeCfg().hist.filter(x=>x.desde!==d); h.push({desde:d, monto:m}); S.canje={hist:h}; logA("Cambió el monto del canje Nifty", `${fmt(m)} desde ${mesTxt(d)} ${d.slice(0,4)}`, null); closeModal(); render(); toast("Monto guardado"); }
 /* ============ mi cuenta (cada profesional ve su resumen: lo que le corresponde, lo cobrado y el detalle) ============ */
-async function cargarMiCuenta(){ try{ S.miCuenta={...(await window.apiCMG("mi_cuenta")), t:Date.now()}; }catch(e){ S.miCuenta={error:e.message, t:Date.now()}; } if(S.view==="micuenta") render(); }
+async function cargarMiCuenta(){ if(!window.apiCMG){ const yo=pro(S.user); S.miCuenta={yo:{...yo}, retiros:S.retiros.filter(r=>r.proId===S.user), ventas:S.ventas.filter(v=>v.vendidoPor===S.user), gastos:S.gastos.filter(g=>g.proId===S.user&&g.cat==="Sueldos"), sp:(S.sueldosPagados&&typeof S.sueldosPagados==="object")?S.sueldosPagados:{}, comProd:S.comProd, t:Date.now()}; if(S.view==="micuenta") render(); return; } try{ S.miCuenta={...(await window.apiCMG("mi_cuenta")), t:Date.now()}; }catch(e){ S.miCuenta={error:e.message, t:Date.now()}; } if(S.view==="micuenta") render(); }
 /* calcula con sus propios datos (sueldo, comisiones, adelantos, pagos) sin tocar lo que ve el resto del sistema */
 function conMisDatos(fn){
   const d=S.miCuenta, i=S.personal.findIndex(p=>p.id===S.user); if(!d||d.error||i<0) return null;
@@ -3343,7 +3434,7 @@ function misTurnosTW(){
     return `<div class="pb-mt"><div class="pb-mt-i"><b>${nombresServ(t)}</b><small>${corta(t.fecha)} · ${t.hora} h · ${conf?"confirmado":"pendiente"}${sv?" · "+sv:""}</small></div>`+
       (ver?`<button class="btn sm" onclick="cargarMiTurno('${t.token}')">Ver / cambiar</button>`:`<a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(CMG_WA,`Hola! Soy ${nom}. Quiero cambiar o cancelar mi cita de ${nombresServ(t)} del ${fechaLarga(t.fecha)} a las ${t.hora} h.${t.codigo?" Código: "+t.codigo:""}`)}">Cambiar por WhatsApp</a>`)+`</div>`; };
   const p=todos.slice().sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora))[0];
-  return `<details class="pb-mis"><summary><b>Mis turnos (${todos.length})</b><small>Próximo: ${corta(p.fecha)} · ${p.hora} h</small></summary>${todos.map(fila).join("")}</details>`;
+  return `<details class="pb-mis"><summary><b>Mis citas (${todos.length})</b><small>Próximo: ${corta(p.fecha)} · ${p.hora} h</small></summary>${todos.map(fila).join("")}</details>`;
 }
 const senaTxtT = t => { if(!t.sena||!(+t.sena.monto>0)) return ""; const sn=t.sena, est=sn.pagada?(sn.medio==="Crédito a favor"?"pagada con tu crédito a favor":"acreditada"):sn.estado==="rechazada"?"no pudimos verificarla":"comprobante recibido, la estamos verificando"; return `Anticipo ${fmt(sn.monto)}: ${est}`; };
 const senaBoxT = t => { const x=senaTxtT(t); if(!x||t.estado==="cancelado") return ""; const sn=t.sena; return `<div class="pb-aviso"><b>Tu anticipo</b><br>${fmt(sn.monto)} · ${sn.pagada?"✓ acreditada":sn.estado==="rechazada"?"no verificada":"comprobante recibido, en verificación"}${sn.medio?" · "+esc(sn.medio.toLowerCase()):""}${sn.fecha?" · "+fechaLarga(sn.fecha):""}${codigoReserva(t)?`<br><small>Código de reserva: ${codigoReserva(t)}. Guarda esta pantalla como constancia.</small>`:""}</div>`; };
@@ -4926,7 +5017,7 @@ const uRet = (p,n) => { const u=U_RET.find(x=>x[0]===(p.uRet||"envase"))||U_RET[
 const AREA_DE_USO = c => c==="Todos" ? null : areaCat(c);
 function prodEnArea(p, area){ if(!area) return true; const u=p.usoEn||["Todos"]; return u.includes("Todos") || u.some(c=>AREA_DE_USO(c)===area); }
 function turnoEnArea(t, area){ return !area || its(t).some(i=>areaDe(i.servId)===area); }
-function proEnArea(p, area){ return !area || p.servs.some(([sid])=>serv(sid)&&areaDe(sid)===area); }
+function proEnArea(p, area){ if(soloMio()&&p.id!==S.user) return false; return !area || p.servs.some(([sid])=>serv(sid)&&areaDe(sid)===area); }
 const areasUsadas = () => AREAS.filter(a=>S.servicios.some(s=>areaDe(s.id)===a));
 
 /* comisión sobre precio de lista */

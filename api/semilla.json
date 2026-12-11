@@ -1,0 +1,1025 @@
+{
+ "servicios": [
+  {
+   "id": "corte_h",
+   "nombre": "Corte hombre",
+   "cat": "Cortes",
+   "dur": 60,
+   "ef": 660,
+   "precio": 660,
+   "receta": [],
+   "porPro": {
+    "danny": 1000
+   },
+   "retoque": 28,
+   "desc": "Corte a tijera o máquina, con lavado y peinado."
+  },
+  {
+   "id": "corte_m",
+   "nombre": "Corte mujer",
+   "cat": "Cortes",
+   "dur": 90,
+   "ef": 660,
+   "precio": 660,
+   "receta": [],
+   "porPro": {
+    "danny": 1000
+   },
+   "retoque": 56,
+   "desc": "Diagnóstico, lavado, corte y secado."
+  },
+  {
+   "id": "corte_nina",
+   "nombre": "Corte niña",
+   "cat": "Cortes",
+   "dur": 90,
+   "ef": 660,
+   "precio": 660,
+   "receta": [],
+   "porPro": {
+    "danny": 1000
+   }
+  },
+  {
+   "id": "corte_nino",
+   "nombre": "Corte niño",
+   "cat": "Cortes",
+   "dur": 60,
+   "ef": 660,
+   "precio": 660,
+   "receta": [],
+   "porPro": {
+    "danny": 1000
+   }
+  },
+  {
+   "id": "fleco",
+   "nombre": "Fleco",
+   "cat": "Cortes",
+   "dur": 30,
+   "ef": 330,
+   "precio": 330,
+   "receta": [],
+   "porPro": {
+    "danny": 500
+   }
+  },
+  {
+   "id": "color",
+   "nombre": "Color completo",
+   "cat": "Color",
+   "dur": 120,
+   "receta": [],
+   "escalaEf": {
+    "corto": 1500,
+    "medio": 1800,
+    "largo": 2200
+   },
+   "escala": {
+    "corto": 1500,
+    "medio": 1800,
+    "largo": 2200
+   },
+   "ef": 1800,
+   "precio": 1800,
+   "desde": true,
+   "porPro": {
+    "danny": {
+     "corto": 1900,
+     "medio": 2250,
+     "largo": 2750
+    }
+   },
+   "pose": {
+    "desde": 40,
+    "dur": 35
+   },
+   "retoque": 35,
+   "test": true,
+   "desc": "Tinte de raíz a puntas. El precio final depende del largo y la cantidad de producto."
+  },
+  {
+   "id": "raiz",
+   "nombre": "Retoque de raíz",
+   "cat": "Color",
+   "dur": 120,
+   "ef": 1300,
+   "precio": 1300,
+   "receta": [],
+   "porPro": {
+    "danny": 1600
+   },
+   "pose": {
+    "desde": 35,
+    "dur": 35
+   },
+   "retoque": 35
+  },
+  {
+   "id": "balayage",
+   "nombre": "Balayage",
+   "cat": "Color",
+   "dur": 210,
+   "receta": [],
+   "escalaEf": {
+    "corto": 3800,
+    "medio": 4600,
+    "largo": 5600
+   },
+   "escala": {
+    "corto": 3800,
+    "medio": 4600,
+    "largo": 5600
+   },
+   "ef": 4600,
+   "precio": 4600,
+   "desde": true,
+   "porPro": {
+    "danny": {
+     "corto": 4750,
+     "medio": 5750,
+     "largo": 7000
+    }
+   },
+   "pose": {
+    "desde": 60,
+    "dur": 45
+   },
+   "retoque": 90,
+   "desc": "Ven con tiempo y sin prisa 🖤 Incluye diagnóstico y matiz.",
+   "incluye": [
+    "Diagnóstico",
+    "Matiz",
+    "Secado"
+   ]
+  },
+  {
+   "id": "platinado",
+   "nombre": "Rubio platinado",
+   "cat": "Color",
+   "dur": 240,
+   "receta": [],
+   "escalaEf": {
+    "corto": 4200,
+    "medio": 5200,
+    "largo": 6400
+   },
+   "escala": {
+    "corto": 4200,
+    "medio": 5200,
+    "largo": 6400
+   },
+   "ef": 5200,
+   "precio": 5200,
+   "desde": true,
+   "porPro": {
+    "danny": {
+     "corto": 5250,
+     "medio": 6500,
+     "largo": 8000
+    }
+   },
+   "pose": {
+    "desde": 60,
+    "dur": 60
+   },
+   "retoque": 42
+  },
+  {
+   "id": "fantasia",
+   "nombre": "Color fantasía",
+   "cat": "Color",
+   "dur": 180,
+   "receta": [],
+   "escalaEf": {
+    "corto": 2600,
+    "medio": 3300,
+    "largo": 4100
+   },
+   "escala": {
+    "corto": 2600,
+    "medio": 3300,
+    "largo": 4100
+   },
+   "ef": 3300,
+   "precio": 3300,
+   "desde": true,
+   "pose": {
+    "desde": 45,
+    "dur": 40
+   },
+   "retoque": 42
+  },
+  {
+   "id": "matiz",
+   "nombre": "Matiz / tonalizante",
+   "cat": "Color",
+   "dur": 45,
+   "receta": [],
+   "escalaEf": {
+    "corto": 900,
+    "medio": 1100,
+    "largo": 1300
+   },
+   "escala": {
+    "corto": 900,
+    "medio": 1100,
+    "largo": 1300
+   },
+   "ef": 1100,
+   "precio": 1100,
+   "retoque": 35
+  },
+  {
+   "id": "blowdry",
+   "nombre": "Peinado suelto / blow-dry",
+   "cat": "Peinados",
+   "dur": 90,
+   "ef": 500,
+   "precio": 500,
+   "receta": [],
+   "porPro": {
+    "danny": 700
+   }
+  },
+  {
+   "id": "blowdry_ext",
+   "nombre": "Secado con extensiones",
+   "cat": "Peinados",
+   "dur": 120,
+   "ef": 600,
+   "precio": 600,
+   "receta": [],
+   "porPro": {
+    "danny": 850
+   }
+  },
+  {
+   "id": "abc_glow",
+   "nombre": "ABC Glow Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 650,
+   "precio": 650,
+   "receta": []
+  },
+  {
+   "id": "abc_replenish",
+   "nombre": "ABC Replenish Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 650,
+   "precio": 650,
+   "receta": []
+  },
+  {
+   "id": "av_nutri",
+   "nombre": "AVEDA Nutriplenish Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 650,
+   "precio": 650,
+   "receta": []
+  },
+  {
+   "id": "av_botanical",
+   "nombre": "AVEDA Botanical Repair Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 800,
+   "precio": 800,
+   "receta": []
+  },
+  {
+   "id": "av_flash",
+   "nombre": "AVEDA Flash Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 700,
+   "precio": 700,
+   "receta": []
+  },
+  {
+   "id": "av_curly",
+   "nombre": "AVEDA Be Curly Advanced Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 650,
+   "precio": 650,
+   "receta": []
+  },
+  {
+   "id": "av_scalp",
+   "nombre": "AVEDA Exfoliation Scalp Solutions",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 650,
+   "precio": 650,
+   "receta": []
+  },
+  {
+   "id": "bnb_color",
+   "nombre": "BnB Illuminated Color Treatment",
+   "cat": "Tratamientos",
+   "dur": 90,
+   "ef": 500,
+   "precio": 500,
+   "receta": []
+  },
+  {
+   "id": "bnb_triple",
+   "nombre": "BnB Triplebond Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 500,
+   "precio": 500,
+   "receta": []
+  },
+  {
+   "id": "nioxin_deep",
+   "nombre": "NIOXIN Deep Protect Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 500,
+   "precio": 500,
+   "receta": []
+  },
+  {
+   "id": "tigi",
+   "nombre": "TIGI Boosters Treatment",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 700,
+   "precio": 700,
+   "receta": []
+  },
+  {
+   "id": "nioxin_derma",
+   "nombre": "NIOXIN Dermabrasion",
+   "cat": "Tratamientos",
+   "dur": 60,
+   "ef": 1100,
+   "precio": 1100,
+   "receta": []
+  },
+  {
+   "id": "barba",
+   "nombre": "Barba",
+   "cat": "Barba",
+   "dur": 60,
+   "ef": 660,
+   "precio": 660,
+   "receta": [],
+   "porPro": {
+    "danny": 1000
+   },
+   "retoque": 21,
+   "desc": "Perfilado, rebajado y toalla caliente."
+  },
+  {
+   "id": "antifrizz",
+   "nombre": "Tratamiento progresivo anti-frizz",
+   "cat": "Anti-frizz",
+   "dur": 180,
+   "receta": [],
+   "escalaEf": {
+    "corto": 3600,
+    "medio": 4200,
+    "largo": 5000
+   },
+   "escala": {
+    "corto": 3600,
+    "medio": 4200,
+    "largo": 5000
+   },
+   "ef": 4200,
+   "precio": 4200,
+   "desde": true,
+   "retoque": 120,
+   "desc": "Alisado progresivo que quita el frizz por meses. Recomendamos un diagnóstico antes."
+  },
+  {
+   "id": "diag_af",
+   "nombre": "Diagnóstico anti-frizz",
+   "cat": "Diagnóstico",
+   "dur": 30,
+   "ef": 0,
+   "precio": 0,
+   "receta": [],
+   "desc": "Revisamos tu cabello y te decimos qué tratamiento conviene. Sin costo."
+  },
+  {
+   "id": "diag",
+   "nombre": "Diagnóstico de color",
+   "cat": "Diagnóstico",
+   "dur": 30,
+   "ef": 0,
+   "precio": 0,
+   "receta": [],
+   "desc": "Antes de un cambio grande de color. Sin costo."
+  },
+  {
+   "id": "diag_micro",
+   "nombre": "Diagnóstico con microcámara",
+   "cat": "Diagnóstico",
+   "dur": 30,
+   "ef": 0,
+   "precio": 0,
+   "receta": [],
+   "desc": "Vemos tu cuero cabelludo con microcámara. Sin costo."
+  }
+ ],
+ "personal": [
+  {
+   "id": "danny",
+   "nombre": "Danny Rodríguez",
+   "rol": "Director creativo",
+   "especialidad": "Director creativo · cortes y color",
+   "color": "#C62828",
+   "horario": {
+    "2": [
+     600,
+     1200
+    ],
+    "3": [
+     600,
+     1200
+    ],
+    "4": [
+     600,
+     1200
+    ],
+    "5": [
+     600,
+     1200
+    ],
+    "6": [
+     600,
+     1200
+    ]
+   },
+   "nac": "1988-03-14",
+   "tel": "525511112222",
+   "email": "",
+   "dir": "",
+   "ingreso": "2019-05-01",
+   "com": 0.5,
+   "base": 0,
+   "servs": [
+    [
+     "corte_h",
+     1
+    ],
+    [
+     "corte_m",
+     1
+    ],
+    [
+     "corte_nina",
+     1
+    ],
+    [
+     "corte_nino",
+     1
+    ],
+    [
+     "fleco",
+     1
+    ],
+    [
+     "color",
+     1
+    ],
+    [
+     "raiz",
+     1
+    ],
+    [
+     "balayage",
+     1
+    ],
+    [
+     "platinado",
+     1
+    ],
+    [
+     "barba",
+     1
+    ],
+    [
+     "blowdry",
+     1
+    ],
+    [
+     "blowdry_ext",
+     1
+    ],
+    [
+     "diag",
+     1
+    ],
+    [
+     "diag_af",
+     1
+    ],
+    [
+     "diag_micro",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "valeria",
+   "nombre": "Valeria Soto",
+   "rol": "Estilista",
+   "especialidad": "Colorista · rubios y balayage",
+   "color": "#C9A46A",
+   "horario": {
+    "2": [
+     600,
+     1200
+    ],
+    "3": [
+     600,
+     1200
+    ],
+    "4": [
+     600,
+     1200
+    ],
+    "5": [
+     600,
+     1200
+    ],
+    "6": [
+     600,
+     1200
+    ]
+   },
+   "nac": "1994-10-29",
+   "tel": "525522223333",
+   "email": "",
+   "dir": "",
+   "ingreso": "2022-02-07",
+   "com": 0.45,
+   "base": 0,
+   "servs": [
+    [
+     "color",
+     1
+    ],
+    [
+     "raiz",
+     1
+    ],
+    [
+     "balayage",
+     1
+    ],
+    [
+     "platinado",
+     1
+    ],
+    [
+     "matiz",
+     1
+    ],
+    [
+     "fantasia",
+     1
+    ],
+    [
+     "blowdry",
+     1
+    ],
+    [
+     "blowdry_ext",
+     1
+    ],
+    [
+     "abc_glow",
+     1
+    ],
+    [
+     "abc_replenish",
+     1
+    ],
+    [
+     "av_nutri",
+     1
+    ],
+    [
+     "av_botanical",
+     1
+    ],
+    [
+     "av_flash",
+     1
+    ],
+    [
+     "av_curly",
+     1
+    ],
+    [
+     "bnb_color",
+     1
+    ],
+    [
+     "bnb_triple",
+     1
+    ],
+    [
+     "antifrizz",
+     1
+    ],
+    [
+     "diag",
+     1
+    ],
+    [
+     "diag_af",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "emiliano",
+   "nombre": "Emiliano Vega",
+   "rol": "Estilista",
+   "especialidad": "Cortes y barbería",
+   "color": "#5A8FA0",
+   "horario": {
+    "2": [
+     660,
+     1200
+    ],
+    "3": [
+     660,
+     1200
+    ],
+    "4": [
+     660,
+     1200
+    ],
+    "5": [
+     660,
+     1200
+    ],
+    "6": [
+     600,
+     1200
+    ]
+   },
+   "nac": "1997-06-02",
+   "tel": "525533334444",
+   "email": "",
+   "dir": "",
+   "ingreso": "2023-08-15",
+   "com": 0.4,
+   "base": 0,
+   "servs": [
+    [
+     "corte_h",
+     1
+    ],
+    [
+     "corte_nino",
+     1
+    ],
+    [
+     "fleco",
+     1
+    ],
+    [
+     "barba",
+     1
+    ],
+    [
+     "blowdry",
+     1
+    ],
+    [
+     "av_scalp",
+     1
+    ],
+    [
+     "nioxin_deep",
+     1
+    ],
+    [
+     "nioxin_derma",
+     1
+    ],
+    [
+     "tigi",
+     1
+    ],
+    [
+     "diag_micro",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "renata",
+   "nombre": "Renata Cruz",
+   "rol": "Estilista",
+   "especialidad": "Cortes, color fantasía y tratamientos",
+   "color": "#8E6BB8",
+   "horario": {
+    "3": [
+     600,
+     1200
+    ],
+    "4": [
+     600,
+     1200
+    ],
+    "5": [
+     600,
+     1200
+    ],
+    "6": [
+     600,
+     1200
+    ]
+   },
+   "nac": "1999-11-21",
+   "tel": "525544445555",
+   "email": "",
+   "dir": "",
+   "ingreso": "2024-03-04",
+   "com": 0.4,
+   "base": 0,
+   "servs": [
+    [
+     "corte_m",
+     1
+    ],
+    [
+     "corte_nina",
+     1
+    ],
+    [
+     "corte_nino",
+     1
+    ],
+    [
+     "fleco",
+     1
+    ],
+    [
+     "fantasia",
+     1
+    ],
+    [
+     "matiz",
+     1
+    ],
+    [
+     "raiz",
+     1
+    ],
+    [
+     "blowdry",
+     1
+    ],
+    [
+     "abc_glow",
+     1
+    ],
+    [
+     "av_nutri",
+     1
+    ],
+    [
+     "av_curly",
+     1
+    ],
+    [
+     "bnb_triple",
+     1
+    ],
+    [
+     "antifrizz",
+     1
+    ],
+    [
+     "tigi",
+     1
+    ],
+    [
+     "diag_af",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mariana",
+   "nombre": "Mariana Ríos",
+   "rol": "Recepción",
+   "acceso": "recepcion",
+   "especialidad": "Recepción",
+   "color": "#7D7468",
+   "horario": {
+    "2": [
+     570,
+     1230
+    ],
+    "3": [
+     570,
+     1230
+    ],
+    "4": [
+     570,
+     1230
+    ],
+    "5": [
+     570,
+     1230
+    ],
+    "6": [
+     570,
+     1230
+    ]
+   },
+   "nac": "1996-02-08",
+   "tel": "525555556666",
+   "email": "",
+   "dir": "",
+   "ingreso": "2024-09-01",
+   "com": 0,
+   "base": 9000,
+   "servs": []
+  }
+ ],
+ "productos": [
+  {
+   "id": "p1",
+   "nombre": "AVEDA Nutriplenish Shampoo 250 ml",
+   "cat": "Venta",
+   "provId": "pv1",
+   "precio": 780,
+   "costo": 430,
+   "stock": 6,
+   "min": 3
+  },
+  {
+   "id": "p2",
+   "nombre": "AVEDA Nutriplenish Acondicionador 250 ml",
+   "cat": "Venta",
+   "provId": "pv1",
+   "precio": 820,
+   "costo": 450,
+   "stock": 5,
+   "min": 3
+  },
+  {
+   "id": "p3",
+   "nombre": "AVEDA Botanical Repair Mascarilla 150 ml",
+   "cat": "Venta",
+   "provId": "pv1",
+   "precio": 1150,
+   "costo": 640,
+   "stock": 2,
+   "min": 3
+  },
+  {
+   "id": "p4",
+   "nombre": "AVEDA Blue Malva Shampoo matizador",
+   "cat": "Venta",
+   "provId": "pv1",
+   "precio": 760,
+   "costo": 420,
+   "stock": 4,
+   "min": 2
+  },
+  {
+   "id": "p5",
+   "nombre": "BnB Triplebond Leave-in",
+   "cat": "Venta",
+   "provId": "pv2",
+   "precio": 690,
+   "costo": 360,
+   "stock": 7,
+   "min": 3
+  },
+  {
+   "id": "p6",
+   "nombre": "NIOXIN Sistema 2 Kit",
+   "cat": "Venta",
+   "provId": "pv2",
+   "precio": 1350,
+   "costo": 780,
+   "stock": 3,
+   "min": 2
+  },
+  {
+   "id": "p7",
+   "nombre": "TIGI Bed Head Protector térmico",
+   "cat": "Venta",
+   "provId": "pv2",
+   "precio": 520,
+   "costo": 280,
+   "stock": 1,
+   "min": 3
+  },
+  {
+   "id": "p8",
+   "nombre": "Cera mate para peinar 85 g",
+   "cat": "Venta",
+   "provId": "pv2",
+   "precio": 390,
+   "costo": 190,
+   "stock": 9,
+   "min": 4
+  },
+  {
+   "id": "p9",
+   "nombre": "Aceite para barba 30 ml",
+   "cat": "Venta",
+   "provId": "pv2",
+   "precio": 360,
+   "costo": 170,
+   "stock": 5,
+   "min": 3
+  }
+ ],
+ "categorias": [
+  {
+   "nombre": "Cortes",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  },
+  {
+   "nombre": "Color",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  },
+  {
+   "nombre": "Peinados",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  },
+  {
+   "nombre": "Tratamientos",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  },
+  {
+   "nombre": "Anti-frizz",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  },
+  {
+   "nombre": "Barba",
+   "area": "Peluquería",
+   "grupo": "Barbería"
+  },
+  {
+   "nombre": "Diagnóstico",
+   "area": "Peluquería",
+   "grupo": "Cabello"
+  }
+ ],
+ "fondo": 1500,
+ "comProd": 15,
+ "galeria": [
+  {
+   "id": "gej3",
+   "antes": null,
+   "despues": "/app/media/balayage.jpg",
+   "servId": "balayage",
+   "proId": "valeria",
+   "fecha": "2026-10-28",
+   "visible": true
+  },
+  {
+   "id": "gej4",
+   "antes": null,
+   "despues": "/app/media/corte.jpg",
+   "servId": "corte_m",
+   "proId": "danny",
+   "fecha": "2026-10-25",
+   "visible": true
+  },
+  {
+   "id": "gej5",
+   "antes": null,
+   "despues": "/app/media/fleco.jpg",
+   "servId": "fleco",
+   "proId": "renata",
+   "fecha": "2026-10-22",
+   "visible": true
+  },
+  {
+   "id": "gej6",
+   "antes": null,
+   "despues": "/app/media/peinado.jpg",
+   "servId": "blowdry",
+   "proId": "renata",
+   "fecha": "2026-10-18",
+   "visible": true
+  }
+ ]
+}

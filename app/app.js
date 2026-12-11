@@ -39,7 +39,7 @@ const FOTOS_SERV = {"corte": "/app/media/corte.jpg", "color": "/app/media/color.
 const FOTO_CAT = {Cortes:"corte",Color:"color",Peinados:"peinado",Tratamientos:"tratamiento"};
 const CAROL_VIDEO = "/app/media/carolina.mp4", CAROL_POSTER = "/app/media/carolina-poster.jpg";
 const WEB_IMG = "https://www.rockyourhairstudio.com/wp-content/uploads/";
-const LOGO_HTML = `<span class="ryh"><img class="ryh-emb" src="${WEB_IMG}2022/09/ryhs-logo.png" alt="" onerror="this.remove()"><span class="ryh-txt"><span class="l1">Rock</span><em>your</em><span class="l1">Hair</span></span></span>`;
+const LOGO_HTML = `<span class="ryh ryh-logo" role="img" aria-label="Rock Your Hair"><i class="rl-marca"></i></span>`;
 const SENA_CFG = {alias:"Celia1202", titular:"Celia Mabel Gaona", banco:"Banco Santander", horas:2};
 const TRANSF = "Transferencia SPEI", TARJ = "Tarjeta", ONLINE = "Tarjeta en línea (Banorte)";
 const PAGOS = ["Efectivo", TARJ, TRANSF];   // terminal Banorte en el salón: débito y crédito
@@ -469,7 +469,7 @@ const VISTAS = [
 /* orden del menú a gusto de cada persona (se guarda en este dispositivo) */
 const _mk = () => "ryh_menu_"+(S.user||"x");
 function menuGuardado(){ try{ const v=JSON.parse(localStorage.getItem(_mk())||"null"); return Array.isArray(v)?v:null; }catch(e){ return null; } }
-const MENU_GRUPOS = [["",["resumen"]],["Turnos",["turnos","turnero","servicios","galeria"]],["CRM",["crm_bandeja","crm_bot","crm_auto","crm_wa","clientes"]],["Administración",["caja","libro","stock","proveedores","personal","gastos","porpagar","rentabilidad","nifty","historial","micuenta","config"]]];
+const MENU_GRUPOS = [["",["resumen"]],["Turnos",["turnos","turnero","servicios","galeria"]],["CRM",["crm_bandeja","crm_bot","crm_auto","crm_wa","clientes"]],["Administración",["caja","libro","stock","proveedores","personal","gastos","porpagar","rentabilidad","nifty","historial","micuenta"]],["Configuración",["config"]]];
 const grupoDe = id => (MENU_GRUPOS.find(g=>g[1].includes(id))||["Otros"])[0];
 function menuOrden(){
   const ok=VISTAS.map(v=>v[0]).filter(id=>id!=="sep"&&puede(id)), g=menuGuardado();
@@ -1024,7 +1024,8 @@ function cfgEstado(sec){
 }
 function config(){
   if(!esAdmin()){ $("main").innerHTML=`<div class="panel"><h2>Solo administración</h2></div>`; return; }
-  if(CFG_UI.datos===null){ configCargar(); $("main").innerHTML=`<div class="head"><div><h1>Configuración</h1><div class="sub">Cargando…</div></div></div>`; return; }
+  if(CFG_UI.datos===null) configCargar();
+  if(CFG_UI.datos===null){ $("main").innerHTML=`<div class="head"><div><h1>Configuración</h1><div class="sub">Cargando…</div></div></div>`; return; }
   const v=CFG_UI.datos, demo=!window.apiCMG, wh=location.origin+"/api/?a=meta_webhook";
   $("main").innerHTML=`<div class="head"><div><h1>Configuración</h1><div class="sub">Datos de conexión del sistema: pasarela de pago, WhatsApp, redes, SMS, medición, Carolina y correo.</div></div></div>
   ${demo?`<div class="crm-rib"><span>Demo</span>En la demo los datos no se guardan. En el sistema real quedan en el servidor del salón.</div>`:""}
@@ -3397,7 +3398,7 @@ function heroTW(){
   ${libres.length?`<section class="rh-libres"><h2>Próximos lugares libres</h2><div>${libres.map(x=>`<button onclick="elegirServ('${x.id}')"><span>${esc(serv(x.id).nombre)}</span><em>${cuandoTxt(x.r)} h · ${esc(x.r.pro.nombre.split(" ")[0])}</em></button>`).join("")}</div></section>`:""}
   ${fotos.length?`<section class="rh-fotos"><h2>Servicios</h2><div>${fotos.map(([c,t,f,id])=>`<button onclick="${id?`elegirServ('${id}')`:`TW.grupo='Cabello';TW.catAb='${c}';render();document.querySelector('.pb-sec-serv').scrollIntoView({behavior:'smooth',block:'start'})`}"><b>${t}</b><img src="${FOTOS_SERV[f]}" alt="${esc(t)} en Rock Your Hair" loading="lazy"></button>`).join("")}</div></section>`:""}
   <section class="crm-video"><video src="${CAROL_VIDEO}" poster="${CAROL_POSTER}" controls playsinline preload="metadata" aria-label="Video de presentación de Carolina"></video>
-    <div><h2>Conoce a Carolina de Rock Your Hair</h2><p>Es nuestra asesora virtual: te recomienda el servicio ideal para tu cabello, evalúa tu caso con una foto, te busca lugar y te deja la cita reservada. Está disponible las 24 horas, todos los días.</p>
+    <div><i class="rl-iso crm-video-iso" aria-hidden="true"></i><h2>Conoce a Carolina de Rock Your Hair</h2><p>Es nuestra asesora virtual: te recomienda el servicio ideal para tu cabello, evalúa tu caso con una foto, te busca lugar y te deja la cita reservada. Está disponible las 24 horas, todos los días.</p>
     <button class="rh-cta" onclick="const f=CRM_G().front||(carolPinta(),CRM_G().front);f.open=true;f.teaser=false;carolPinta()"><img src="${CAROL_AV}" alt="">Habla con Carolina</button></div></section>`;
 }
 function turnero(){
@@ -3634,7 +3635,7 @@ function turnero(){
   <div class="pb" data-tw="${TW.tema||"minimal"}" data-paso="${TW.paso}" data-nav="${TW.estilo||S.estiloTurnero||"iconos"}">
     ${TW.paso==="inicio"?heroTW():`<header class="pb-hero compact"><div class="pb-logo" style="cursor:pointer" onclick="TW.paso='inicio';render()">${LOGO_HTML}</div></header>`}
     <div class="pb-body">${bannerAcomp()}${pasoN>0?`<div class="pb-step">Paso ${pasoN} de 2 · ${pasoN===1?"Elige tu horario":"Confirma tu reserva"}</div><div class="steps">${pasos.map((p,i)=>`<div class="${i<pasoN?"on":""}"></div>`).join("")}</div>`:""}${body}</div>
-    <footer class="pb-foot">${SALON.completo} · ${SALON.dirLarga}<br><span style="opacity:.7">Desarrollado por Nifty Agency</span></footer>
+    <footer class="pb-foot"><i class="rl-iso pb-foot-iso" aria-hidden="true"></i>${SALON.completo} · ${SALON.dirLarga}<br><span style="opacity:.7">Desarrollado por Nifty Agency</span></footer>
   </div>`;
   if(TW.paso==="inicio" && TW.q) buscarServTW(TW.q);
 }
@@ -5011,7 +5012,7 @@ function waConfirmacion(t){
 function mailConfirmacion(t){
   const d=datosTurnoTxt(t), n=t.cliente.split(" ")[0], conf=t.estado==="confirmado";
   return `<div class="ml">
-    <div class="ml-top">${LOGO_HTML}</div>
+    <div class="ml-top"><img src="${location.origin}/app/media/logo-ryh-texto.png" alt="Rock Your Hair" width="170" style="display:inline-block;max-width:170px;height:auto"></div>
     <div class="ml-body">
       <h3>${conf?`¡Tu cita está confirmada, ${esc(n)}!`:`¡Recibimos tu reserva, ${esc(n)}!`}</h3>
       <p>${conf?(t.sena?`Recibimos tu anticipo de <b>${fmt(t.sena.monto)}</b>${t.sena.tarjeta?` con tarjeta (${esc(t.sena.tarjeta)})`:""}. Te esperamos:`:"Te esperamos:"):"Tu cita queda <b>pendiente de confirmación</b>. Apenas verifiquemos el anticipo te avisamos por WhatsApp."}</p>

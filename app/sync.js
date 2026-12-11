@@ -134,14 +134,14 @@
     const box = document.getElementById("login"); box.hidden = false;
     box.innerHTML = '<div class="lg-box"><p>Cargando…</p></div>';
     try { const r = await api("equipo"); if (r.usuario) { box.hidden = true; return entrar(r.usuario); } equipoLogin = r.equipo; }
-    catch (e) { box.innerHTML = `<div class="lg-box"><div class="logo"><span class="ryh-logo" role="img" aria-label="CMG Hair Studio"></span></div><h1>No se pudo conectar</h1><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Reintentar</button></div>`; return; }
+    catch (e) { box.innerHTML = `<div class="lg-box"><div class="logo">${typeof LOGO_HTML !== "undefined" ? LOGO_HTML : "Rock Your Hair"}</div><h1>No se pudo conectar</h1><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Reintentar</button></div>`; return; }
     pinDe = null; pinBuf = ""; dibujarLogin();
   }
   function dibujarLogin(){
     const box = document.getElementById("login");
     if (!pinDe) {
       const con = equipoLogin.filter(p => p.tienePin);
-      box.innerHTML = `<div class="lg-box"><div class="logo"><span class="ryh-logo" role="img" aria-label="CMG Hair Studio"></span></div><h1>¿Quién eres?</h1><p>Toca tu nombre y escribe tu PIN.</p>
+      box.innerHTML = `<div class="lg-box"><div class="logo">${typeof LOGO_HTML !== "undefined" ? LOGO_HTML : "Rock Your Hair"}</div><h1>¿Quién eres?</h1><p>Toca tu nombre y escribe tu PIN.</p>
         <div class="lg-pers">${con.map(p => `<button class="lg-p" onclick="LOGIN.elegir('${p.id}')">${avHTML(p, "dav")}${esc(p.nombre)}<small>${esc(p.rol || "")}</small></button>`).join("")}</div>
         ${con.length ? "" : '<p>Todavía nadie tiene PIN. Entra como administración y cárgalos en Personal.</p>'}
         ${equipoLogin.length > con.length ? '<p style="font-size:13px">¿No apareces? Pídele a la dueña que te cargue un PIN en Personal.</p>' : ""}
@@ -311,7 +311,7 @@
       catch (e) { console.error(e);
         if (vuelta()) { try { toast("Hubo un problema y volvimos al inicio. Prueba de nuevo."); } catch (x) {} return; }
         document.body.classList.remove("cargando"); const m = document.getElementById("main");
-        if (m) m.innerHTML = `<div class="pb"><header class="pb-hero"><div class="pb-logo"><span class="ryh-logo" role="img" aria-label="CMG Hair Studio"></span></div><h1>Hubo un problema</h1><p>No pudimos mostrar esta pantalla. Toca el botón para empezar de nuevo, o escríbenos por WhatsApp y te agendamos.</p><a class="pb-wa" href="https://wa.me/${typeof CMG_WA !== "undefined" ? CMG_WA : ""}">Escribir por WhatsApp</a> <button class="pb-cta" onclick="location.reload()">Empezar de nuevo</button></header></div>`; } };
+        if (m) m.innerHTML = `<div class="pb"><header class="pb-hero"><div class="pb-logo">${typeof LOGO_HTML !== "undefined" ? LOGO_HTML : "Rock Your Hair"}</div><h1>Hubo un problema</h1><p>No pudimos mostrar esta pantalla. Toca el botón para empezar de nuevo, o escríbenos por WhatsApp y te agendamos.</p><a class="pb-wa" href="https://wa.me/${typeof CMG_WA !== "undefined" ? CMG_WA : ""}">Escribir por WhatsApp</a> <button class="pb-cta" onclick="location.reload()">Empezar de nuevo</button></header></div>`; } };
     window.buscarClienta = async function(){
       const d = ($("#tw-q").value || "").replace(/\D/g, ""); if (d.length < 8) return toast("Escribe tu WhatsApp con lada");
       try { const r = await api("pub_buscar", { tel: d });
@@ -358,7 +358,7 @@
       cargarDatos(r.datos, r.ajustes || {}, Object.keys(r.datos)); COLS_PUB.forEach(c => { if (!snap[c]) snap[c] = new Map(); S[c] = S[c] || []; });
     } catch (e) {
       document.body.classList.remove("cargando");
-      document.getElementById("main").innerHTML = `<div class="pb"><header class="pb-hero"><div class="pb-logo"><span class="ryh-logo" role="img" aria-label="CMG Hair Studio"></span></div><h1>Vuelve a intentar en un rato</h1><p>No pudimos cargar los horarios disponibles. Si es urgente, escríbenos por WhatsApp.</p><a class="pb-wa" href="https://wa.me/${CMG_WA}">Escribir por WhatsApp</a></header></div>`;
+      document.getElementById("main").innerHTML = `<div class="pb"><header class="pb-hero"><div class="pb-logo">${typeof LOGO_HTML !== "undefined" ? LOGO_HTML : "Rock Your Hair"}</div><h1>Vuelve a intentar en un rato</h1><p>No pudimos cargar los horarios disponibles. Si es urgente, escríbenos por WhatsApp.</p><a class="pb-wa" href="https://wa.me/${CMG_WA}">Escribir por WhatsApp</a></header></div>`;
       return;
     }
     if (location.pathname.replace(/\/$/, "") === "/gracias") await abrirGracias();

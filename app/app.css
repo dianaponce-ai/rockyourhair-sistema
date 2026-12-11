@@ -2183,3 +2183,20 @@ img.crm-av{object-fit:cover;background:#F7D6D9}
 [data-look="rockstar"] .yo button{background:none;border-color:var(--line);color:var(--text)}
 [data-look="rockstar"] .yo button:hover{border-color:#D0021B;color:#D0021B}
 @media(max-width:760px){.cfg-body{grid-template-columns:1fr}}
+
+/* ---------- logo de Rock Your Hair ---------- */
+.rl-marca,.rl-iso,.rl-full{display:inline-block;background:currentColor;flex-shrink:0;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.rl-marca{-webkit-mask-image:url(/app/media/logo-ryh-texto.png);mask-image:url(/app/media/logo-ryh-texto.png);aspect-ratio:510/294;height:60px}
+.rl-iso{-webkit-mask-image:url(/app/media/isotipo-ryh.png);mask-image:url(/app/media/isotipo-ryh.png);aspect-ratio:347/334;height:48px}
+.rl-full{-webkit-mask-image:url(/app/media/logo-ryh.png);mask-image:url(/app/media/logo-ryh.png);aspect-ratio:510/651;height:120px}
+.side .logo.ryh{display:flex!important;justify-content:flex-start;padding:4px 8px 22px!important}
+.side .logo.ryh .rl-marca{height:74px}
+.ryh-logo{display:inline-flex!important;line-height:0}
+.pb-logo .ryh-logo .rl-marca{height:78px}
+.pb-hero.compact .pb-logo .ryh-logo .rl-marca{height:52px}
+.rh-top .pb-logo .ryh-logo .rl-marca{height:84px;color:#fff}
+.lg-box .logo{display:flex;justify-content:center;color:#fff}
+.lg-box .ryh-logo .rl-marca{height:96px}
+.pb-foot-iso{display:block;margin:0 auto 10px;height:56px;opacity:.85}
+.crm-video-iso{display:block;height:64px;color:#fff;margin-bottom:14px}
+@media(max-width:760px){.side .logo.ryh .rl-marca{height:44px}.rh-top .pb-logo .ryh-logo .rl-marca{height:62px}.pb-logo .ryh-logo .rl-marca{height:60px}}
